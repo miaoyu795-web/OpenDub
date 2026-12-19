@@ -1,0 +1,37 @@
+*{box-sizing:border-box} :root{color-scheme:dark;--mint:#b2f8be;--line:#303339;--muted:#a6aab2}
+body{margin:0;background:#111214;color:#f6f7f7;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main,header>.bar{width:min(1130px,92%);margin:auto}header{border-bottom:1px solid var(--line)}
+.bar,.headline,.adjust,.status,.transport,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .bar{height:78px}.brand,.buttons,.modes,.agree{display:flex;align-items:center;gap:10px}
+.brand{font-size:23px;letter-spacing:-.7px;font-weight:700}
+.brand span,small{font:12px monospace;border:1px solid #394039;padding:3px 7px;border-radius:7px;color:#afbaaf}
+.private,footer,.hint,.status,#device,#lines p{font-size:13px;color:var(--muted)}
+.private b{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:6px}
+.headline{margin:27px 0 21px}h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:17px}
+button,a{appearance:none;border:1px solid #383b3f;border-radius:9px;padding:10px 16px;background:#24272b;color:inherit;cursor:pointer;font:inherit;font-weight:500;text-decoration:none}
+button:hover:not(:disabled),a:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}
+#open,#run{background:var(--mint);color:#102316;border:0;font-weight:bold}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 321px;gap:20px}
+section,aside{background:#1a1c20;border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.viewer{display:flex;flex-direction:column}
+#screen{aspect-ratio:16/9;position:relative;background:radial-gradient(ellipse at 50% 38%,#1b2625,#101419 74%);flex:1;min-height:240px}
+#vid,#empty{position:absolute;inset:0;width:100%;height:100%}
+#empty{display:flex;align-items:center;justify-content:center;gap:6px;flex-direction:column}
+#empty strong{font-size:18px}#empty span{font-size:13px;color:var(--muted)}
+#wave{height:90px;display:flex;align-items:center;gap:5px;margin-bottom:21px}#wave i{width:4px;background:var(--mint);border-radius:8px}
+#caption{position:absolute;bottom:6%;left:4%;right:4%;text-align:center;font-size:clamp(16px,1.6vw,24px);font-weight:650;text-shadow:0 2px 5px #000,0 0 6px #000;white-space:pre-wrap;pointer-events:none}
+.transport{padding:16px 19px 9px;font:12px monospace}.transport button{padding:7px 12px;font:13px "Segoe UI","Microsoft YaHei",sans-serif}
+.modes{background:#101215;border-radius:8px;gap:0}.modes button{border:0;background:none;white-space:nowrap}.modes .on{background:#343a39;color:var(--mint)}
+input{accent-color:var(--mint);cursor:pointer}input[type=range]{width:100%;margin:0;height:6px;min-width:20px}
+.status{padding:9px 20px 16px}#name,#loadSrt{max-width:47%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}#message{text-align:right;color:var(--mint);overflow-wrap:anywhere}.track{height:3px;background:#36393d}#progress{background:var(--mint);height:100%;width:0}
+aside,.transcript{padding:22px 24px}aside{display:flex;flex-direction:column;gap:19px}
+.pair{background:#111316;padding:13px 20px;border-radius:9px;font-weight:600}.pair span,output{color:var(--mint)}
+.hint{margin-top:-6px}.adjust{margin-top:4px}#loadSrt,#clearSrt{max-width:100%;font-size:13px;padding:9px}
+.agree{align-items:flex-start;font-size:13px;color:#cdd0d4;cursor:pointer}.agree input{flex:none;width:16px;height:16px;margin:3px 0 0}
+#run{margin-top:auto;padding:14px;font-size:15px}#run.busy{background:#363b40;color:white}
+.transcript{margin-top:20px}#lines{margin-top:15px;max-height:280px;overflow:auto}#lines p{padding:18px 0;border-top:1px solid var(--line)}
+#lines button{display:grid;grid-template-columns:64px 1fr;width:100%;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left;gap:3px;padding:13px 8px}
+#lines button.active,#lines button:hover{background:#222e28}#lines time{color:var(--mint);font:13px monospace;margin-top:4px}#lines span{grid-column:2;color:var(--muted);font-size:13px}
+#downloads{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#downloads a:first-child{color:var(--mint)}footer{text-align:center;margin:23px 0 35px;font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}.private{font-size:11px}.transport{gap:5px;padding-inline:8px}.headline h1{font-size:20px}button,a{padding:8px}.brand span{display:none}.brand{font-size:18px}.private{max-width:135px}.transcript,aside{padding:17px}}

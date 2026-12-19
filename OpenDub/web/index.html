@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenDub · 本地配音台</title><link rel="stylesheet" href="style.css"><script defer src="ui.js"></script></head>
+<body>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#b2f8be"/><path d="M9 18v5m5-11v16m6-21v26m6-19v12m5-9v6" fill="none" stroke="#101812" stroke-width="3" stroke-linecap="round"/></svg>OpenDub<span>0.1</span></div><div class="private"><b></b> 本机处理　·　音视频不上传云端</div></div></header>
+<main>
+<div class="headline"><h1>中文配音台</h1><div class="buttons"><button id="demo">载入示例</button><button id="open">＋ 打开视频</button></div></div>
+<input id="file" type="file" hidden accept=".mp4,video/mp4"><input id="srt" type="file" hidden accept=".srt">
+<div class="grid"><section class="viewer">
+<div id="screen"><video playsinline id="vid"></video>
+<div id="empty"><div id="wave"></div><strong>拖入一段英文视频</strong><span>本地 MP4 · H.264 / AAC · 最多 6 GB</span></div>
+<div id="caption"></div></div>
+<div class="transport"><button id="play" aria-label="播放" disabled>▶</button><span id="now">00:00</span><input aria-label="播放位置" id="seek" type="range" min="0" max="1" step=".01" value="0" disabled><span id="total">00:00</span><div class="modes"><button id="original" class="on">原声</button><button id="dub" disabled>中文</button></div></div>
+<div class="status"><span id="name">尚未载入</span><span id="message" role="status">等待视频</span></div><div class="track"><div id="progress"></div></div>
+</section>
+<aside>
+<h2>声音设置</h2>
+<div class="pair">英语 <span>⟶</span> 普通话</div>
+<p class="hint">逐句参考原声，匹配音色、时长和音量起伏。</p>
+<div class="adjust"><label for="bed">背景声保留</label><output id="percent">85%</output></div>
+<input id="bed" type="range" min="0" max="100" value="85">
+<div class="adjust"><button id="loadSrt">＋ 英文字幕（可选）</button><button id="clearSrt" hidden>移除</button></div>
+<label class="agree"><input type="checkbox" id="consent"><span>我有权使用视频和其中的声音进行 AI 配音。</span></label>
+<button id="run" disabled>生成中文配音</button>
+</aside></div>
+<section class="transcript"><div class="bar"><h2>双语台词 <small id="count">0</small></h2><span id="device"></span></div>
+<div id="lines"><p>开始配音后，点击任意一句可跳转试听。</p></div>
+<div id="downloads" hidden><a id="mp4" download>↓ 配音视频</a><a id="wav" download>↓ 中文音轨</a><a id="subtitle" download>↓ 双语字幕</a></div>
+</section>
+<footer>OpenDub · 预览版　 /　生成的声音由 AI 合成。切换任务或退出前，请保存所需文件。</footer>
+</main></body></html>

@@ -1,0 +1,12 @@
+.venv/
+.runtime/
+models/
+__pycache__/
+*.pyc
+*.log
+.env
+*.mp4
+*.srt
+*.wav
+!examples/Rain.mp4
+!examples/Rain.en.srt
