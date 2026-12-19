@@ -11,6 +11,8 @@ import shutil
 import threading
 import traceback
 import webbrowser
+from urllib.parse import unquote
+import engine
 
 ROOT=Path(__file__).resolve().parent
 KEY=secrets.token_urlsafe(24)
@@ -22,7 +24,7 @@ session=None
 origin=''
 
 
-def execute(folder,bed,consent):
+def execute(folder,bed,consent,voice,translation,scene,gain):
     global worker
     def report(text):
         if cancel.is_set(): raise InterruptedError()
@@ -32,9 +34,8 @@ def execute(folder,bed,consent):
             state['chunks'].append({'id':i,'a':a,'b':b,'rows':rows})
             state['device']=device
     try:
-        import engine
         if worker is None: worker=engine.Dubbing()
-        engine.run(folder,worker,report,ready,consent,bed)
+        engine.run(folder,worker,report,ready,consent,bed,voice,translation,scene,gain)
         report('配音完成')
         with lock: state.update(phase='done')
     except InterruptedError:
@@ -79,27 +80,53 @@ class Handler(BaseHTTPRequestHandler):
         with lock:
             data=state.copy()
             data['chunks']=list(data['chunks'])
+        if path=='features':
+            return self.send(dict(speaker=(engine.MODELS/'speaker.onnx').is_file(),
+                                  context=engine.context_ready()))
         if path=='state':
             return self.send(data)
         if data.get('job') and path.startswith(data['job']+'/'):
             name=path.split('/',1)[1]
             file=session/data['job']/name
-            if re.fullmatch(r'[0-9]{1,7}\.wav',name) and file.is_file():
-                return self.send(file,'audio/wav')
+            if re.fullmatch(r'[0-9]{1,7}\.pcm',name) and file.is_file():
+                return self.send(file,'application/octet-stream')
             if data['phase']=='done' and name in ('OpenDub.mp4','OpenDub.srt','mix.wav'):
                 return self.send(file,'application/octet-stream',filename=name)
         self.send({},code=404)
 
     def do_POST(self):
         path=self.route()
-        if self.headers.get('X-OpenDub')!='1' or path not in ('start','stop'):
+        if self.headers.get('X-OpenDub')!='1' or path not in ('start','stop','remix'):
             return self.send({},code=403)
         if path=='stop':
             cancel.set()
             return self.send({})
+        try:
+            gain=float(self.headers.get('X-Gain','1'))
+            if not 0<=gain<=2: raise ValueError()
+        except ValueError:
+            return self.send({'error':'人声音量范围为 0 到 2 倍'},code=400)
+        if path=='remix':
+            with lock:
+                if state['phase']!='done' or state['job']!=self.headers.get('X-Job'):
+                    return self.send({'error':'任务已更换或未完成'},code=409)
+                if state.get('gain')!=gain:
+                    state['gain']=None
+                    try:
+                        engine.remix(session/state['job'],len(state['chunks']),gain)
+                    except Exception:
+                        traceback.print_exc()
+                        return self.send({'error':'混音失败，请检查磁盘空间后重试'},code=500)
+                    state['gain']=gain
+            return self.send({'gain':gain})
         consent=self.headers.get('X-Consent')=='yes'
         if not consent: return self.send({'error':'请确认素材和声音使用权限'},code=403)
         try:
+            voice=self.headers.get('X-Voice','auto')
+            translation=self.headers.get('X-Translation','context')
+            scene=unquote(self.headers.get('X-Scene',''))[:400]
+            if voice not in ('auto','single','original') or translation not in ('fast','context'):
+                raise ValueError('未知配音设置')
             length=int(self.headers.get('Content-Length','0'))
             subs=int(self.headers.get('X-Srt','0'))
             bed=float(self.headers.get('X-Bed','.85'))
@@ -113,7 +140,7 @@ class Handler(BaseHTTPRequestHandler):
             prev=state.get('job')
             cancel.clear()
             state.clear()
-            state.update(phase='working',message='复制到本机临时目录',chunks=[],job=job)
+            state.update(phase='working',message='复制到本机临时目录',chunks=[],job=job,gain=gain)
         try:
             if prev: shutil.rmtree(session/prev,ignore_errors=True)
             folder=session/job
@@ -126,7 +153,7 @@ class Handler(BaseHTTPRequestHandler):
                     if not block: raise ValueError('文件读取中断')
                     dest.write(block)
                     left-=len(block)
-            threading.Thread(target=execute,args=(folder,bed,consent),daemon=True).start()
+            threading.Thread(target=execute,args=(folder,bed,consent,voice,translation,scene,gain),daemon=True).start()
             return self.send({'job':job})
         except Exception as exc:
             with lock: state.update(phase='error',message=str(exc))

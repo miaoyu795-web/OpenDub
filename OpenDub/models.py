@@ -74,5 +74,20 @@ def install(root=Path('models'),offline=False):
                     shutil.copyfileobj(src,out)
         flag.write_text(sha)
 
+def enhance(root=Path('models')):
+    download(root/'speaker.onnx',BASE+'speaker-recongition-models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx',
+             '98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5')
+    download(root/'llama.zip','https://github.com/ggml-org/llama.cpp/releases/download/b13504/llama-b13504-bin-win-vulkan-x64.zip',
+             'f3901a2d52d93a5f22b30925da3c676938cd695b7c7534fba349d97ea161a608')
+    with zipfile.ZipFile(root/'llama.zip') as z:
+        for name in z.namelist():
+            if name.endswith('.dll') or name=='llama-completion.exe' or name.startswith('LICENSE'):
+                z.extract(name,root/'llama')
+    download(root/'qwen.gguf','https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf?download=true',
+             '3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597')
+
+
 if __name__=='__main__':
     install(offline='--offline' in sys.argv)
+    if '--enhance' in sys.argv and '--offline' not in sys.argv:
+        enhance()

@@ -1,6 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0OpenDub" || exit /b 1
+if exist ".venv\pyvenv.cfg" for /d %%P in (".runtime\python\cpython-3.12.*") do if exist "%%~P\python.exe" "%%~P\python.exe" -I -S repair_path.py
 chcp 65001 >nul
 set "PYTHONUTF8=1"
 set "HF_HUB_OFFLINE=1"

@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenDub · 本地配音台</title><link rel="stylesheet" href="style.css"><script defer src="ui.js"></script></head>
 <body>
-<header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#b2f8be"/><path d="M9 18v5m5-11v16m6-21v26m6-19v12m5-9v6" fill="none" stroke="#101812" stroke-width="3" stroke-linecap="round"/></svg>OpenDub<span>0.1</span></div><div class="private"><b></b> 本机处理　·　音视频不上传云端</div></div></header>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#b2f8be"/><path d="M9 18v5m5-11v16m6-21v26m6-19v12m5-9v6" fill="none" stroke="#101812" stroke-width="3" stroke-linecap="round"/></svg>OpenDub<span>0.2</span></div><div class="private"><b></b> 本机处理　·　音视频不上传云端</div></div></header>
 <main>
 <div class="headline"><h1>中文配音台</h1><div class="buttons"><button id="demo">载入示例</button><button id="open">＋ 打开视频</button></div></div>
 <input id="file" type="file" hidden accept=".mp4,video/mp4"><input id="srt" type="file" hidden accept=".srt">
@@ -15,8 +15,17 @@
 </section>
 <aside>
 <h2>声音设置</h2>
-<div class="pair">英语 <span>⟶</span> 普通话</div>
-<p class="hint">逐句参考原声，匹配音色、时长和音量起伏。</p>
+<label class="adjust">人物音色<select id="voice">
+<option value="auto">多人 · 声纹匹配</option><option value="single">单人 · 锁定音色</option><option value="original">逐句参考原声</option></select></label>
+<label class="adjust">英译中<select id="translation">
+<option value="context">语境翻译 · Qwen</option><option value="fast">快速逐句翻译</option></select></label>
+<label id="sceneBox">场景提示（可选）<textarea maxlength="400" rows="2" id="scene" placeholder="例如：两位室友在互相挖苦，Alex 是房东。"></textarea></label>
+<p class="hint" id="tip">单人解说建议锁定音色。语境翻译会预读后续对白。</p>
+<div class="level">
+<div class="dialScale"><div id="dial" role="slider" tabindex="0" aria-label="中文人声音量" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" title="上下拖动或滚轮调节，双击复位"></div><span>0</span><span>2×</span></div>
+<div><div class="adjust">中文人声 <output id="multiple">1.00×</output></div>
+<button id="unity">复位 · 1× 原片对白</button></div>
+</div>
 <div class="adjust"><label for="bed">背景声保留</label><output id="percent">85%</output></div>
 <input id="bed" type="range" min="0" max="100" value="85">
 <div class="adjust"><button id="loadSrt">＋ 英文字幕（可选）</button><button id="clearSrt" hidden>移除</button></div>
@@ -25,7 +34,7 @@
 </aside></div>
 <section class="transcript"><div class="bar"><h2>双语台词 <small id="count">0</small></h2><span id="device"></span></div>
 <div id="lines"><p>开始配音后，点击任意一句可跳转试听。</p></div>
-<div id="downloads" hidden><a id="mp4" download>↓ 配音视频</a><a id="wav" download>↓ 中文音轨</a><a id="subtitle" download>↓ 双语字幕</a></div>
+<div id="downloads" hidden><a id="mp4" download>↓ 配音视频</a><a id="wav" download>↓ 混音 WAV</a><a id="subtitle" download>↓ 双语字幕</a></div>
 </section>
 <footer>OpenDub · 预览版　 /　生成的声音由 AI 合成。切换任务或退出前，请保存所需文件。</footer>
 </main></body></html>
